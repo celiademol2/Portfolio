@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio 2026 - Célia Demol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fdf2f8;
+            --main-pink: #fbcfe8;
+            --dark-pink: #db2777;
+            --gold: #d4af37;
+            --text: #4a4a4a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--soft-pink); color: var(--text); line-height: 1.6; }
+
+        header {
+            background: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo { font-family: 'Playfair Display', serif; color: var(--dark-pink); font-size: 1.8rem; }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { text-decoration: none; color: var(--text); transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--dark-pink); font-weight: 600; }
+
+        main { max-width: 1100px; margin: 40px auto; padding: 20px; }
+        .page-section { display: none; animation: fadeIn 0.6s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero {
+            display: flex;
+            background: white;
+            padding: 60px;
+            border-radius: 40px;
+            align-items: center;
+            gap: 50px;
+            border: 1px solid var(--main-pink);
+        }
+        .hero-content { flex: 1; }
+        .photo-moi {
+            width: 250px; height: 250px;
+            background: #eee; border-radius: 50%;
+            border: 8px solid var(--soft-pink);
+            box-shadow: 0 15px 35px rgba(219, 39, 119, 0.15);
+            overflow: hidden; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cta-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--gold));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(211, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .skills-choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .skill-selector-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+        }
+        .skill-selector-card:hover { transform: translateY(-10px); border-color: var(--dark-pink); }
+
+        .back-btn { display: inline-block; margin-bottom: 20px; color: var(--dark-pink); cursor: pointer; font-weight: 600; }
+        .proof-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        
+        .work-card-link {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+        .work-card-link:hover {
+            transform: translateY(-5px);
+            border-color: var(--main-pink);
+            box-shadow: 0 10px 20px rgba(219, 39, 119, 0.08);
+        }
+        .work-card-link h3 { color: var(--dark-pink); margin-bottom: 10px; }
+        .work-card-link p { font-size: 0.9rem; color: #666; }
+
+        .work-detail-container { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .work-desc { font-size: 1.05rem; color: #4a4a4a; margin: 20px 0; background: #fff9fb; padding: 25px; border-radius: 12px; border-left: 4px solid var(--dark-pink); }
+        
+        .image-grid-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px; }
+        .image-slot {
+            width: 100%; height: 180px;
+            background: var(--soft-pink); border-radius: 15px;
+            border: 2px dashed var(--main-pink);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--dark-pink); font-size: 0.8rem; text-align: center; padding: 10px;
+        }
+        .proof-img {
+            width: 100%; height: 180px; object-fit: cover; border-radius: 15px; border: 1px solid var(--main-pink);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Célia Demol</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('accueil')" id="link-accueil" class="active">Accueil</a></li>
+            <li><a onclick="showPage('propos')" id="link-propos">À propos</a></li>
+            <li><a onclick="showPage('choix-competences')" id="link-choix-competences">Compétences</a></li>
+            <li><a onclick="showPage('contact')" id="link-contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- ACCUEIL -->
+    <section id="accueil" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <img src="LOGO TC" alt="Logo" style="width: 120px; margin-bottom: 20px;">
+                <h1 style="font-family: 'Playfair Display'; font-size: 3rem;">Célia Demol</h1>
+                <p style="color: var(--dark-pink); font-weight: 600;">PORTFOLIO 2026 | BUT 2 TC DUNKERQUE</p>
+                <button class="cta-button" onclick="showPage('choix-competences')">DÉCOUVRIR MES COMPÉTENCES</button>
+            </div>
+            <div class="photo-moi">
+                <img src="" alt="Ma Photo" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="propos" class="page-section">
+        <div style="background: white; padding: 40px; border-radius: 30px;">
+            <h2 style="font-family: 'Playfair Display'; color: var(--dark-pink); margin-bottom: 20px;">Mon Parcours</h2>
+            <p style="white-space: pre-line;">
+                Avant d’explorer le monde commercial, j’ai effectué un baccalauréat général au lycée de l’Europe, avec les spécialités HGGSP, anglais et philosophie.
+                Animée par le commerce, j’ai décidé de m’orienter en BUT Techniques de commercialisation. Durant ces deux premières années, j’ai eu l’opportunité d’effectuer deux stages. Le premier s’est déroulé à la Mutuelle Familiale pendant un mois, et le deuxième s’est déroulé au Crédit Agricole pendant deux mois.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 30px;">
+                <img src="" alt="Lycée de l'Europe" class="proof-img">
+                <img src="" alt="Mutuelle Familiale" class="proof-img">
+                <img src="" alt="Crédit Agricole" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- CHOIX COMPÉTENCES -->
+    <section id="choix-competences" class="page-section">
+        <h2 style="text-align: center; font-family: 'Playfair Display'; color: var(--dark-pink); margin-bottom: 30px;">Mes Compétences</h2>
+        <div class="skills-choice-grid">
+            <div class="skill-selector-card" onclick="showPage('comp-vente')"><h3>Négociation Vente</h3></div>
+            <div class="skill-selector-card" onclick="showPage('comp-marketing')"><h3>Marketing</h3></div>
+            <div class="skill-selector-card" onclick="showPage('comp-comm')"><h3>Communication</h3></div>
+            <div class="skill-selector-card" onclick="showPage('comp-bdmrc')"><h3>BDMRC</h3></div>
+        </div>
+    </section>
+
+    <!-- VENTE -->
+    <section id="comp-vente" class="page-section">
+        <div class="back-btn" onclick="showPage('choix-competences')">← Retour aux compétences</div>
+        <h2 style="color: var(--dark-pink); margin-bottom: 20px;">Négociation Vente</h2>
+        <div class="proof-container">
+            <div class="work-card-link" onclick="showPage('work-saumon')">
+                <h3>Négociation Saumon</h3>
+                <p>Découvrir l'analyse de la marque et la simulation de vente en magasin.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-telephone')">
+                <h3>Simulation Téléphone</h3>
+                <p>Découvrir l'entretien téléphonique de 20 minutes basé sur la méthode SONCASE.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-recharge')">
+                <h3>Bornes de recharge IT</h3>
+                <p>Découvrir la négociation B2B de 30 minutes avec dossier d'argumentation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKETING -->
+    <section id="comp-marketing" class="page-section">
+        <div class="back-btn" onclick="showPage('choix-competences')">← Retour aux compétences</div>
+        <h2 style="color: var(--dark-pink); margin-bottom: 20px;">Marketing</h2>
+        <div class="proof-container">
+            <div class="work-card-link" onclick="showPage('work-nutella')">
+                <h3>Nutella Vegan</h3>
+                <p>Découvrir l'étude de l'adaptation du produit aux nouvelles méthodes de consommation.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-bijoux')">
+                <h3>Bijoux Modulables</h3>
+                <p>Découvrir l'innovation durable et la création complète du Business Plan.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-personas')">
+                <h3>Cible Marketing (Personas)</h3>
+                <p>Découvrir la création des 3 personas sur Canva pour une entreprise agricole.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNICATION -->
+    <section id="comp-comm" class="page-section">
+        <div class="back-btn" onclick="showPage('choix-competences')">← Retour aux compétences</div>
+        <h2 style="color: var(--dark-pink); margin-bottom: 20px;">Communication</h2>
+        <div class="proof-container">
+            <div class="work-card-link" onclick="showPage('work-skenesys')">
+                <h3>Projet Skénesys</h3>
+                <p>Découvrir l'aide à l'association pour son événement musical.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-sae-crea')">
+                <h3>SAE Créa (Réseaux)</h3>
+                <p>Découvrir la création du stand de festival et la promotion Instagram.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-normal')">
+                <h3>Stratégie Magasin Normal</h3>
+                <p>Découvrir l'analyse comparative de la communication digitale humoristique.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BDMRC -->
+    <section id="comp-bdmrc" class="page-section">
+        <div class="back-btn" onclick="showPage('choix-competences')">← Retour aux compétences</div>
+        <h2 style="color: var(--dark-pink); margin-bottom: 20px;">BDMRC</h2>
+        <div class="proof-container">
+            <div class="work-card-link" onclick="showPage('work-stylla')">
+                <h3>StyllA (Armoire IA)</h3>
+                <p>Découvrir le projet d'armoire intelligente pour planifier ses tenues selon la météo.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-credit-agricole')">
+                <h3>Stage Crédit Agricole</h3>
+                <p>Découvrir mon immersion professionnelle de 2 mois au sein de la banque.</p>
+            </div>
+            <div class="work-card-link" onclick="showPage('work-rse')">
+                <h3>RSE en B2B</h3>
+                <p>Découvrir l'intégration des critères environnementaux, sociaux et éthiques dans les achats.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILS TRAVAUX (PAGES INDIVIDUELLES) -->
+    
+    <!-- SAUMON -->
+    <section id="work-saumon" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-vente')">← Retour à Négociation Vente</div>
+        <div class="work-detail-container">
+            <h2>Négociation Saumon</h2>
+            <div class="work-desc">
+                Ce projet consistait à réaliser une recherche approfondie sur une marque de saumon afin de préparer et simuler un entretien de vente complet face à un professionnel en magasin.
+            </div>
+            <div class="image-grid-proof">
+                <img src="./img/saumon.png" alt="Preuve Saumon 1" class="proof-img">
+                <img src="./img/saumon 2.png" alt="Preuve Saumon 2" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- TELEPHONE -->
+    <section id="work-telephone" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-vente')">← Retour à Négociation Vente</div>
+        <div class="work-detail-container">
+            <h2>Simulation Téléphone</h2>
+            <div class="work-desc">
+                Réalisation d'un entretien de prospection téléphonique ciblé de 20 minutes (Cas Halifax). La préparation s'est concentrée sur la découverte du client en s'appuyant particulièrement sur la méthode SONCASE et le critère du confort.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Téléphone 1" class="proof-img">
+                <img src="" alt="Preuve Téléphone 2" class="proof-img">
+                <img src="" alt="Preuve Téléphone 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- RECHARGE IT -->
+    <section id="work-recharge" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-vente')">← Retour à Négociation Vente</div>
+        <div class="work-detail-container">
+            <h2>Bornes de recharge IT</h2>
+            <div class="work-desc">
+                Conduite d'une négociation B2B complexe de 30 minutes portant sur l'implantation de bornes de recharge. Ce projet a nécessité une analyse technique approfondie, l'élaboration d'un dossier d'argumentation structuré et la création d'une carte de visite professionnelle dédiée.
+            </div>
+            <div class="image-grid-proof">
+                <img src="./img/Charge it .png" alt="Preuve Borne 1" class="proof-img">
+                <img src="./img/Charge it 2.png" alt="Preuve Borne 2" class="proof-img">
+                <img src="./img/Charge it 3.png" alt="Preuve Borne 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- NUTELLA VEGAN -->
+    <section id="work-nutella" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-marketing')">← Retour à Marketing</div>
+        <div class="work-detail-container">
+            <h2>Nutella Vegan</h2>
+            <div class="work-desc">
+                Étude marketing consacrée à l'adaptation d'un produit emblématique. L'objectif était de comprendre comment adapter le Nutella aux nouvelles méthodes de consommation (éviter la production animale, réduire l’impact environnemental) tout en ajustant son mix marketing global.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Nutella Vegan 1" class="proof-img">
+                <img src="" alt="Preuve Nutella Vegan 2" class="proof-img">
+                <img src="" alt="Preuve Nutella Vegan 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- BIJOUX MODULABLES -->
+    <section id="work-bijoux" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-marketing')">← Retour à Marketing</div>
+        <div class="work-detail-container">
+            <h2>Bijoux Modulables</h2>
+            <div class="work-desc">
+                Projet de création d'une innovation produit durable dans le secteur de la bijouterie. Le projet a suivi plusieurs étapes clés : la réalisation d'une analyse macro-environnementale PESTEL, suivie de la rédaction complète d'un Business Plan structuré destiné à convaincre des investisseurs.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Bijoux 1" class="proof-img">
+                <img src="" alt="Preuve Bijoux 2" class="proof-img">
+                <img src="" alt="Preuve Bijoux 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAS -->
+    <section id="work-personas" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-marketing')">← Retour à Marketing</div>
+        <div class="work-detail-container">
+            <h2>Cible Marketing (Personas)</h2>
+            <div class="work-desc">
+                Dans le cadre de la SAE Créa, ce travail consistait à cibler précisément le marché d'une entreprise du secteur agricole. Le projet a abouti à la conception graphique et stratégique de 3 profils types (personas) entièrement réalisés sur l'outil Canva.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Personas 1" class="proof-img">
+                <img src="" alt="Preuve Personas 2" class="proof-img">
+                <img src="" alt="Preuve Personas 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- SKENESYS -->
+    <section id="work-skenesys" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-comm')">← Retour à Communication</div>
+        <div class="work-detail-container">
+            <h2>Projet Skénesys</h2>
+            <div class="work-desc">
+                Action d'accompagnement de communication auprès d'une association pour la promotion de son événement musical. Les étapes du projet ont inclus la création graphique d'affiches publicitaires, le design de logos ainsi que le déploiement visuel de sa page Instagram.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Skenesys 1" class="proof-img">
+                <img src="" alt="Preuve Skenesys 2" class="proof-img">
+                <img src="" alt="Preuve Skenesys 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- SAE CREA -->
+    <section id="work-sae-crea" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-comm')">← Retour à Communication</div>
+        <div class="work-detail-container">
+            <h2>SAE Créa (Réseaux)</h2>
+            <div class="work-desc">
+                Stratégie promotionnelle à double volet pour valoriser une innovation produit : d'une part, le développement d'une campagne digitale dynamique sur les réseaux via la création de Reels Instagram, et d'autre part, la conception matérielle et l'aménagement d'un stand d'exposition pour un festival.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve SAE Crea 1" class="proof-img">
+                <img src="" alt="Preuve SAE Crea 2" class="proof-img">
+                <img src="" alt="Preuve SAE Crea 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- NORMAL -->
+    <section id="work-normal" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-comm')">← Retour à Communication</div>
+        <div class="work-detail-container">
+            <h2>Stratégie Magasin Normal</h2>
+            <div class="work-desc">
+                Travail d'analyse stratégique réalisé en anglais portant sur l'enseigne de distribution Normal. L'étude s'est concentrée sur le décryptage de sa communication digitale décalée et humoristique, mise en perspective à travers un tableau de comparaison face à ses concurrents directs comme Action et B&M.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Normal 1" class="proof-img">
+                <img src="" alt="Preuve Normal 2" class="proof-img">
+                <img src="" alt="Preuve Normal 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- STYLLA -->
+    <section id="work-stylla" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-bdmrc')">← Retour à BDMRC</div>
+        <div class="work-detail-container">
+            <h2>StyllA (Armoire IA)</h2>
+            <div class="work-desc">
+                Conception d'un concept de produit hautement technologique et innovant : une armoire connectée dotée d'une intelligence artificielle capable de planifier, conseiller et générer automatiquement les tenues vestimentaires quotidiennes des utilisateurs en fonction de la météo.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Stylla 1" class="proof-img">
+                <img src="" alt="Preuve Stylla 2" class="proof-img">
+                <img src="" alt="Preuve Stylla 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- CREDIT AGRICOLE -->
+    <section id="work-credit-agricole" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-bdmrc')">← Retour à BDMRC</div>
+        <div class="work-detail-container">
+            <h2>Stage Crédit Agricole</h2>
+            <div class="work-desc">
+                Immersion professionnelle de deux mois au sein d'une agence bancaire du Crédit Agricole à Dunkerque. Cette expérience terrain a couvert plusieurs missions clés de la relation client : la gestion de l'accueil physique, la réalisation d'appels sortants (phoning) ainsi que la participation active aux rendez-vous clients.
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve Crédit Agricole 1" class="proof-img">
+                <img src="" alt="Preuve Crédit Agricole 2" class="proof-img">
+                <img src="" alt="Preuve Crédit Agricole 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- RSE -->
+    <section id="work-rse" class="page-section">
+        <div class="back-btn" onclick="showPage('comp-bdmrc')">← Retour à BDMRC</div>
+        <div class="work-detail-container">
+            <h2>RSE en B2B</h2>
+            <div class="work-desc">
+                Étude commerciale analysant comment les entreprises arrivent réellement à intégrer ces critères environnementaux, sociaux et éthiques dans leurs achats B2B, et comment la RSE influence les entreprises dans leurs choix de fournisseurs (notamment à travers l'outil d'évaluation Ecovadis).
+            </div>
+            <div class="image-grid-proof">
+                <img src="" alt="Preuve RSE 1" class="proof-img">
+                <img src="" alt="Preuve RSE 2" class="proof-img">
+                <img src="" alt="Preuve RSE 3" class="proof-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page-section">
+        <div style="background: white; padding: 60px; border-radius: 30px; text-align: center; border: 2px solid var(--main-pink);">
+            <h2 style="font-family: 'Playfair Display'; color: var(--dark-pink);">Me contacter</h2>
+            <p style="margin-top: 20px;">Email : <strong>celiademol2@gmail.com</strong></p>
+            <p>LinkedIn : <strong>Célia Demol</strong></p>
+        </div>
+    </section>
+</main>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById(pageId);
+        if(target) target.classList.add('active');
+        
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        
+        if(pageId.includes('comp') || pageId.includes('work-')) {
+            document.getElementById('link-choix-competences').classList.add('active');
+        } else {
+            const navLink = document.getElementById('link-' + pageId);
+            if(navLink) navLink.classList.add('active');
+        }
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
